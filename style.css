@@ -1,5 +1,22 @@
 
-/* General Styling */
+/* =================================
+   LISA - BENCH SALES RECRUITER
+   Professional Portfolio Design
+================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --navy: #101d35;
+    --navy-light: #192c4a;
+    --gold: #c9a45c;
+    --gold-light: #e6c987;
+    --white: #ffffff;
+    --background: #f5f7fb;
+    --text: #29364b;
+    --muted: #68758a;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -8,172 +25,289 @@
 }
 
 body {
-    font-family: 'Segoe UI', sans-serif;
-    background: #f8f7ff;
-    color: #29243b;
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
     line-height: 1.7;
 }
 
-/* Navigation */
+/* NAVIGATION */
+
 header {
-    background: #29213f;
+    background: var(--navy);
     padding: 18px 8%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.12);
 }
 
 nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 20px;
 }
 
 nav h2 {
-    color: #d9b8ff;
-    font-size: 28px;
+    color: var(--gold);
+    font-size: 29px;
+    font-weight: 800;
 }
 
 nav ul {
     display: flex;
+    align-items: center;
+    flex-wrap: wrap;
     list-style: none;
     gap: 25px;
 }
 
 nav ul li a {
-    color: white;
+    color: var(--white);
     text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
     transition: 0.3s;
 }
 
 nav ul li a:hover {
-    color: #d9b8ff;
+    color: var(--gold);
 }
 
-/* Home Section */
+/* HERO SECTION */
+
 .hero {
-    min-height: 85vh;
+    min-height: 570px;
+    padding: 100px 10%;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 40px 20px;
-    background: linear-gradient(135deg, #e8dcff, #f8e9f5);
+    background:
+        radial-gradient(circle at top right, #293e60, transparent 45%),
+        linear-gradient(135deg, #101d35, #192c4a);
+    color: var(--white);
+}
+
+.hero > p:first-child {
+    color: var(--gold-light);
+    font-size: 13px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    margin-bottom: 20px;
 }
 
 .hero h1 {
-    font-size: 48px;
-    color: #39265c;
+    font-size: clamp(42px, 7vw, 68px);
+    font-weight: 800;
+    margin-bottom: 8px;
 }
 
 .hero h2 {
-    font-size: 27px;
-    margin: 10px 0;
+    font-size: clamp(22px, 4vw, 34px);
+    color: var(--gold);
+    margin-bottom: 20px;
 }
 
 .hero p {
-    margin: 15px 0 25px;
-    color: #655b73;
+    max-width: 750px;
+    color: #d6deeb;
+    margin-bottom: 25px;
 }
+
+/* BUTTON */
 
 .btn {
     display: inline-block;
-    background: #7045a5;
-    color: white;
-    padding: 12px 28px;
-    border-radius: 30px;
+    background: var(--gold);
+    color: var(--navy);
     text-decoration: none;
+    padding: 13px 30px;
+    border-radius: 6px;
+    font-weight: 700;
     transition: 0.3s;
 }
 
 .btn:hover {
-    background: #43266e;
+    background: var(--gold-light);
     transform: translateY(-3px);
 }
 
-/* Common Sections */
+/* GENERAL SECTIONS */
+
 section {
-    padding: 75px 10%;
+    padding: 85px 10%;
     text-align: center;
 }
 
 section h2 {
-    color: #57347d;
+    color: var(--navy);
     font-size: 32px;
-    margin-bottom: 25px;
+    font-weight: 800;
+    margin-bottom: 30px;
+}
+
+section h2::after {
+    content: "";
+    display: block;
+    width: 55px;
+    height: 3px;
+    background: var(--gold);
+    margin: 12px auto 0;
+}
+
+#about {
+    background: var(--white);
 }
 
 #about p {
-    max-width: 750px;
+    max-width: 850px;
     margin: auto;
+    color: var(--muted);
+    font-size: 16px;
 }
 
-/* Skills and Projects */
+/* EXPERTISE AND SKILL CARDS */
+
 .cards {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-top: 35px;
 }
 
 .card {
-    background: white;
-    padding: 25px;
-    border-radius: 15px;
-    min-width: 150px;
-    box-shadow: 0 5px 20px rgba(50, 30, 80, 0.08);
-    transition: 0.3s;
+    background: var(--white);
+    padding: 30px 22px;
+    border: 1px solid #e7eaf0;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(16,29,53,0.05);
+    transition: 0.3s ease;
+    text-align: center;
 }
 
 .card:hover {
     transform: translateY(-7px);
-    box-shadow: 0 10px 25px rgba(50, 30, 80, 0.15);
+    border-color: var(--gold);
+    box-shadow: 0 12px 28px rgba(16,29,53,0.10);
 }
 
-#projects .card {
-    max-width: 450px;
-    margin: auto;
+.card h3 {
+    color: var(--navy);
+    font-size: 17px;
+    margin-bottom: 12px;
 }
 
-/* Contact */
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* SKILLS */
+
+#skills {
+    background: #edf1f7;
+}
+
+#skills .card {
+    color: var(--navy);
+    font-weight: 700;
+    border-bottom: 3px solid var(--gold);
+}
+
+/* WORKFLOW */
+
+#workflow {
+    background: var(--white);
+}
+
+#workflow .card h3 {
+    color: #9b773a;
+}
+
+/* CONTACT */
+
 #contact {
-    background: #eee6f8;
+    background: var(--navy);
+    color: var(--white);
+}
+
+#contact h2 {
+    color: var(--white);
+}
+
+#contact p {
+    margin: 12px 0;
+    color: #d6deeb;
 }
 
 #contact a {
-    color: #7045a5;
+    color: var(--gold-light);
     text-decoration: none;
-    font-weight: bold;
+    font-weight: 600;
 }
 
-/* Footer */
+#contact a:hover {
+    text-decoration: underline;
+}
+
+/* FOOTER */
+
 footer {
-    background: #29213f;
-    color: white;
+    background: #0b1528;
+    color: #d6deeb;
+    padding: 22px;
     text-align: center;
-    padding: 20px;
+    font-size: 13px;
 }
 
-/* Mobile Responsive */
-@media (max-width: 600px) {
-    nav {
-        flex-direction: column;
-        gap: 15px;
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+    header {
+        padding: 15px 5%;
     }
 
-    nav ul {
-        flex-wrap: wrap;
-        justify-content: center;
+    nav {
+        flex-direction: column;
         gap: 12px;
     }
 
-    .hero h1 {
-        font-size: 34px;
+    nav ul {
+        justify-content: center;
+        gap: 14px;
     }
 
-    .hero h2 {
-        font-size: 22px;
+    nav ul li a {
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 500px;
+        padding: 75px 6%;
     }
 
     section {
-        padding: 55px 6%;
+        padding: 65px 6%;
+    }
+
+    section h2 {
+        font-size: 27px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 400px) {
+    nav ul {
+        gap: 10px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
     }
 }
